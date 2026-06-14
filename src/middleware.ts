@@ -1,5 +1,9 @@
+import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
-import { NextResponse, type NextRequest } from 'next/server'
+
+// Forces Vercel to use Node.js runtime instead of Edge Runtime 
+// to fix Supabase SSR compatibility warnings during build
+export const runtime = 'nodejs'
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
