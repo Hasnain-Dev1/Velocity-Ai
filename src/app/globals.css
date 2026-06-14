@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Background Animations - STRONGER */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px); /* Less blur = more definition */
+  opacity: 0.2; /* Doubled opacity */
+  animation: blobFloat 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.blob-1 {
+  width: 700px; /* Bigger */
+  height: 700px;
+  background: #6366f1; /* Indigo */
+  top: -200px;
+  right: -100px;
+  animation-delay: 0s;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.blob-2 {
+  width: 600px; /* Bigger */
+  height: 600px;
+  background: #06b6d4; /* Cyan */
+  bottom: -150px;
+  left: -150px;
+  animation-delay: -7s;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.blob-3 {
+  width: 500px; /* Bigger */
+  height: 500px;
+  background: #8b5cf6; /* Purple */
+  top: 40%;
+  left: 40%;
+  animation-delay: -14s;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -40px) scale(1.1); } /* More movement */
+  66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+/* Particles - GLOWING */
+.particle {
+  position: absolute;
+  background: #94a3b8; 
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleRise linear infinite;
+  pointer-events: none;
+  box-shadow: 0 0 10px 2px rgba(99, 102, 241, 0.6); /* Indigo glow trail */
+}
+
+@keyframes particleRise {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  10% { opacity: 0.8; } /* Stronger peak */
+  90% { opacity: 0.8; } /* Stronger peak */
+  100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+}
+
+/* Professional Thinking Dots */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.thinking-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
 }
