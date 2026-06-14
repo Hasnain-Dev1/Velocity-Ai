@@ -262,7 +262,7 @@ const ChatArea = React.memo(({ messages, setMessages, isLoading, setIsLoading, o
     
     // Throttle Stream Buffer
     const streamBufferRef = useRef("");
-    const lastUpdateTimeRef = useRef(Date.now());
+    const lastUpdateTimeRef = useRef(0);
     const UPDATE_INTERVAL = 250; 
 
     useEffect(() => {
